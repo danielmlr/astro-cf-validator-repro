@@ -10,11 +10,13 @@ export default defineConfig({
 	// stylesheet as a content-hashed file under /_astro/, because that file is
 	// what the next deploy renames and deletes.
 	build: { inlineStylesheets: 'never' },
-	// Both routes need a rule. Without `maxAge` or `tags` the cache layer returns
+	// Every route needs a rule. Without `maxAge` or `tags` the cache layer returns
 	// early and writes no headers at all.
 	routeRules: {
 		'/': { maxAge: 300 },
 		'/etag-probe': { maxAge: 300 },
 		'/html-etag-probe': { maxAge: 300 },
+		'/buffered-html-probe': { maxAge: 300 },
+		'/streamed-json-probe': { maxAge: 300 },
 	},
 });
