@@ -22,7 +22,7 @@ build's HTML, and `wrangler dev` does not produce it.
 - `src/pages/index.astro` seeds a validator with
   `Astro.cache.set({ lastModified: … })` and loads a stylesheet. A live content
   collection's `cacheHint` produces the same thing on its own.
-- `src/styles/site.css` is the file that changes in step 5. `inlineStylesheets`
+- `src/styles/site.css` is the file that changes in step 2. `inlineStylesheets`
   is off, so the build emits it as a content-hashed `/_astro/*.css`.
 - `src/pages/etag-probe.ts`, `streamed-json-probe.ts`, `html-etag-probe.astro` and
   `buffered-html-probe.ts` are for a second question, see below.

@@ -1,4 +1,4 @@
-/* Step 5 of the reproduction changes one value in this file and nothing else.
+/* Step 2 of the reproduction changes one value in this file and nothing else.
    That gives the build a new asset hash while the page content stays identical. */
 body {
 	background: #eeeeee;
