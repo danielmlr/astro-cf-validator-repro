@@ -1,0 +1,23 @@
+---
+import '../styles/site.css';
+
+// A fixed validator. This is what a live collection's `cacheHint` produces on
+// its own, and what any site with editorial content ends up with: a timestamp
+// that describes the content and moves only when the content moves.
+Astro.cache.set({ lastModified: new Date('2026-08-01T00:00:00Z') });
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Deploy validator reproduction</title>
+	</head>
+	<body>
+		<h1>Deploy validator reproduction</h1>
+		<p>
+			The stylesheet this page loads is content-hashed. A deploy that changes only
+			the stylesheet gives it a new hash and deletes the old file, while the
+			page's <code>Last-Modified</code> stays where it is.
+		</p>
+	</body>
+</html>

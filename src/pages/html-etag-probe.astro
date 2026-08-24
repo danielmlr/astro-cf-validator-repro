@@ -1,0 +1,26 @@
+---
+// The JSON probe showed the `ETag` arriving. The measurement it is checked
+// against was made on an HTML response, and Cloudflare treats HTML differently
+// (compression above all), so the question has to be asked again in HTML.
+//
+// Same shape as the JSON probe: the cache layer writes the `ETag`, and the same
+// value is mirrored into a header nothing on the platform has a reason to touch.
+const PROBE = 'html-probe-v1';
+
+Astro.cache.set({
+	lastModified: new Date('2026-08-01T00:00:00Z'),
+	etag: `W/"${PROBE}"`,
+});
+
+Astro.response.headers.set('x-etag-mirror', `W/"${PROBE}"`);
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>ETag probe (HTML)</title>
+	</head>
+	<body>
+		<p>html-etag-probe</p>
+	</body>
+</html>
