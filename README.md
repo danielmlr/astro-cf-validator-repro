@@ -4,8 +4,11 @@ A returning visitor keeps HTML from the previous build, and that HTML points at
 `/_astro/*` files the deploy deleted. The page renders correctly for anyone
 arriving fresh, so nothing shows up server-side.
 
-Filed against `withastro/astro`. The project is three files plus configuration,
-with no CMS, no framework integration and no bindings.
+Filed against `withastro/astro`. The defect needs one page and one stylesheet;
+the four `*-probe` routes answer a second question and are described at the
+bottom. No CMS, no framework integration, no bindings.
+
+Measured on Astro 7.2.6 with `@astrojs/cloudflare` 14.2.4.
 
 ## Why this is not on StackBlitz
 
