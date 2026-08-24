@@ -14,9 +14,5 @@ export default defineConfig({
 	// early and writes no headers at all.
 	routeRules: {
 		'/': { maxAge: 300 },
-		'/etag-probe': { maxAge: 300 },
-		'/html-etag-probe': { maxAge: 300 },
-		'/buffered-html-probe': { maxAge: 300 },
-		'/streamed-json-probe': { maxAge: 300 },
 	},
 });

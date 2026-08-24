@@ -4,9 +4,8 @@ A returning visitor keeps HTML from the previous build, and that HTML points at
 `/_astro/*` files the deploy deleted. The page renders correctly for anyone
 arriving fresh, so nothing shows up server-side.
 
-Filed against `withastro/astro`. The defect needs one page and one stylesheet;
-the four `*-probe` routes answer a second question and are described at the
-bottom. No CMS, no framework integration, no bindings.
+Filed against `withastro/astro`. One page and one stylesheet. No CMS, no
+framework integration, no bindings.
 
 Measured on Astro 7.2.6 with `@astrojs/cloudflare` 14.2.4.
 
@@ -24,9 +23,7 @@ build's HTML, and `wrangler dev` does not produce it.
   collection's `cacheHint` produces the same thing on its own.
 - `src/styles/site.css` is the file that changes in step 2. `inlineStylesheets`
   is off, so the build emits it as a content-hashed `/_astro/*.css`.
-- `src/pages/etag-probe.ts`, `streamed-json-probe.ts`, `html-etag-probe.astro` and
-  `buffered-html-probe.ts` are for a second question, see below.
-- `astro.config.mjs` puts a `maxAge` rule on every route. Without `maxAge` or
+- `astro.config.mjs` puts a `maxAge` rule on the route. Without `maxAge` or
   `tags` the cache layer returns early and writes no headers.
 
 ## Steps
@@ -64,36 +61,9 @@ content. A deploy that changes only code leaves it standing.
 
 ## The `ETag` probes
 
-Four routes call `cache.set({ etag })` and mirror the same value into
-`x-etag-mirror`, a header nothing on the platform has a reason to touch. They
-cross the two properties that could explain a stripped header — the content type,
-and whether the body is a buffered string or a `ReadableStream`:
-
-| Route | Body | Content type |
-| --- | --- | --- |
-| `/etag-probe` | buffered string | `application/json` |
-| `/streamed-json-probe` | `ReadableStream` | `application/json` |
-| `/html-etag-probe` | rendered page (streamed) | `text/html` |
-| `/buffered-html-probe` | buffered string | `text/html` |
-
-```bash
-for r in etag-probe streamed-json-probe html-etag-probe buffered-html-probe; do
-  echo "--- /$r"; curl -sSI "$HOST/$r" | grep -iE '^(content-type|etag|x-etag-mirror)'
-done
-```
-
-Observed: the mirror arrives on all four routes, and `etag` arrives only on the
-two that answer JSON. The content type is the discriminator. A buffered HTML
-response loses the `ETag` and a streamed JSON response keeps it, so neither
-streaming nor a missing `Content-Length` accounts for it. `Last-Modified` is
-written by the same `setConditionalHeaders()` call two lines earlier and arrives
-on all four, so the `ETag` was written inside the Worker and removed after it.
-The result is identical under `Accept-Encoding: identity` and under `br, gzip`,
-so compression is not the cause, and this Worker runs on `workers.dev` with no
-zone in front of it.
-
-For an HTML page, `Last-Modified` is therefore the only validator that reaches a
-browser.
+Whether a provider-set `ETag` reaches the client is a separate question. The
+branch [`etag-probes`](https://github.com/danielmlr/astro-cf-validator-repro/tree/etag-probes)
+adds four routes that answer it and keeps everything else the same.
 
 ## Note on the deploy
 
